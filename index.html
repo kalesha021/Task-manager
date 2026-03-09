@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Jira - Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --blue:       #2563eb;
+  --blue-dark:  #1d4ed8;
+  --text-dark:  #1e293b;
+  --text-mid:   #64748b;
+  --border:     #e2e8f0;
+  --white:      #ffffff;
+  --error:      #ef4444;
+  --success:    #22c55e;
+  --radius:     14px;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'DM Sans', sans-serif;
+
+  background-image:
+    linear-gradient(135deg,
+      rgba(15, 23, 42, 0.72) 0%,
+      rgba(30, 58, 138, 0.60) 100%),
+    url('/images/Bg.jpg');
+
+  background-size:       cover;
+  background-position:   center;
+  background-repeat:     no-repeat;
+  background-attachment: fixed;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  z-index: -1;
+}
+
+/* ── Card ── */
+.card {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  width: min(420px, 92vw);
+  border-radius: var(--radius);
+  box-shadow:
+    0 4px 6px -1px rgba(0,0,0,0.10),
+    0 20px 50px -8px rgba(0,0,0,0.35);
+  overflow: hidden;
+  animation: slideUp 0.45s cubic-bezier(.22,.68,0,1.2) both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* ── Card Header ── */
+.card-header {
+  background: linear-gradient(135deg, var(--blue) 0%, #1e40af 100%);
+  padding: 32px 40px 28px;
+  text-align: center;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.logo-text {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  color: var(--white);
+  letter-spacing: 0.02em;
+}
+
+.card-header p {
+  color: rgba(255,255,255,0.75);
+  font-size: 13.5px;
+  font-weight: 300;
+  margin-top: 4px;
+}
+
+/* ── Card Body ── */
+.card-body {
+  padding: 32px 40px 36px;
+}
+
+h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  color: var(--text-dark);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-mid);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 14.5px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-dark);
+  background: var(--white);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+input::placeholder { color: #b0bec5; }
+
+input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+}
+
+input.error-field {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(239,68,68,0.10);
+}
+
+.toggle-btn {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--blue);
+  font-family: 'DM Sans', sans-serif;
+  padding: 2px 4px;
+  transition: color 0.15s;
+}
+.toggle-btn:hover { color: var(--blue-dark); }
+
+/* ── Remember me ── */
+.remember-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: var(--text-mid);
+}
+
+.remember-row label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-mid);
+  cursor: pointer;
+  margin-bottom: 0;
+}
+
+.remember-row input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--blue);
+  cursor: pointer;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.forgot-link {
+  color: var(--blue);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+}
+.forgot-link:hover { text-decoration: underline; }
+
+/* ── Login button ── */
+.btn-login {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, var(--blue) 0%, #1e40af 100%);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+}
+
+.btn-login:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(37,99,235,0.35);
+}
+
+.btn-login:active { transform: translateY(0); }
+
+.btn-login.loading {
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Message ── */
+.msg {
+  font-size: 12.5px;
+  margin-top: 12px;
+  min-height: 18px;
+  text-align: center;
+  transition: all 0.2s;
+}
+.msg.error   { color: var(--error);   }
+.msg.success { color: var(--success); }
+
+/* ── Divider ── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 24px 0 20px;
+}
+
+/* ── Register link ── */
+.register-link {
+  display: block;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--text-mid);
+}
+
+.register-link a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.register-link a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Header -->
+  <div class="card-header">
+    <div class="logo">
+      <div class="logo-icon">🗂️</div>
+      <span class="logo-text">Mini Jira</span>
+    </div>
+    <p>Project management</p>
+  </div>
+
+  <!-- Body -->
+  <div class="card-body">
+
+    <h2>Welcome Back</h2>
+
+    <!-- Email -->
+    <div class="field">
+      <label for="email">Email Address</label>
+      <div class="input-wrap">
+        <input type="email" id="email" placeholder="Kalesha@example.com" autocomplete="email">
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="field">
+      <label for="password">Password</label>
+      <div class="input-wrap">
+        <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+        <button class="toggle-btn" type="button" onclick="togglePassword()">Show</button>
+      </div>
+    </div>
+
+    <!-- Remember me + Forgot password -->
+    <div class="remember-row">
+      <label>
+        <input type="checkbox" id="remember"> Remember me
+      </label>
+      <a href="#" class="forgot-link">Forgot password?</a>
+    </div>
+
+    <!-- Button -->
+    <button class="btn-login" id="loginBtn" type="button" onclick="login()">
+      <span id="btnText">Sign In</span>
+     
+      <a href="dashboard.html"></a>
+      <div class="spinner" id="spinner"></div>
+    </button>
+
+    <!-- Message -->
+    <div class="msg" id="msg"></div>
+
+    <hr class="divider">
+
+    <div class="register-link">
+      Don't have an account? <a href="register.html">Create one</a>
+    </div>
+
+  </div>
+</div>
+<!-- Remove the inline login() function entirely and replace with: -->
+<script>
+
+function togglePassword() {
+  const pass = document.getElementById('password');
+  const btn  = document.querySelector('.toggle-btn');
+  if (pass.type === 'password') {
+    pass.type = 'text';
+    btn.textContent = 'Hide';
+  } else {
+    pass.type = 'password';
+    btn.textContent = 'Show';
+  }
+}
+
+function setError(id, hasError) {
+  document.getElementById(id).classList.toggle('error-field', hasError);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') login(); // login() comes from auth.js
+});
+
+</script>
+
+<!-- ✅ Load auth.js AFTER — it provides the real login() function -->
+<script src="auth.js"></script>
+</body>
+</html>
